@@ -1,0 +1,31 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    schema-registry-url: ${SCHEMA_REGISTRY_URL:http://90.156.226.5:8081}
+    consumers:
+      common:
+        auto-offset-reset: earliest
+        auto-commit: true
+      json:
+        topic: clicks.incoming
+        group-id: clicks.incoming.json.group
+      producers:
+        json:
+          topic: clicks.incoming
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: my-group
+  datasource:
+    url: jdbc:postgresql://localhost:5432/opp_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        server:
+          port: 8080
