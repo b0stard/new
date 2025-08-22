@@ -15,8 +15,6 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-    consumer:
-      group-id: my-group
   datasource:
     url: jdbc:postgresql://localhost:5432/opp_db
     username: postgres
